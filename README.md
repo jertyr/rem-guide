@@ -1,40 +1,19 @@
-# Remodelers Guide - Active Navigation Version
+# Remodelers Guide
 
-## ✅ NEW: Active Navigation Highlighting
+A field reference for builders and remodelers. Live at https://jertyr.github.io/rem-guide/
 
-This version includes smart navigation that:
+It is written for people who already know the work and want the reminders that get a job from 90% right to 99%: what to tell the client before a trade shows up, what to hand the sub so they can price and order without a site visit, and the details that get forgotten when you have not touched a trade in a while.
 
-1. **Highlights the current page** - The link for the page you're on is highlighted in green
-2. **Keeps sections expanded** - If you're on "Site Setup" or any of its sub-pages, the Site Setup dropdown stays open
-3. **Shows where you are** - Both main pages and sub-pages get highlighted when active
+## How it is built
 
-### Example:
-- On "Site Setup" page → "Site Setup" link is highlighted, dropdown is visible
-- On "Site Set Up Checklist" → "Site Setup" section is expanded, "Site Set Up Checklist" is highlighted
+- Plain HTML, one shared `styles.css`, no build step. GitHub Pages serves the `main` branch.
+- Every page carries its own copy of the sidebar. To add, remove or reorder a nav item, edit the list in `tools/nav.py` and run `python3 tools/nav.py .`
+- Trade pages follow one shape: Quick Reference, Client Heads Up, What the (trade) Needs From You, then Prerequisites, Process, Best Practices, Inspections, Client Communication, Resources.
+- Printable checklists and order sheets are standalone pages linked from their trade page and from `resources.html`. They are not in the sidebar.
+- Do not print cure, re-entry or lead times. Tell the reader to ask their installer.
 
-## ✅ All Previous Fixes Included
-
-- ✓ Corrected image paths (images/filename.jpg)
-- ✓ Email: geraldatyrrell@gmail.com
-- ✓ Dexter Builders removed
-- ✓ Sidebar navigation with dropdowns
-
-## Upload to S3
-
-1. Extract this ZIP
-2. Upload all HTML files to your S3 bucket root
-3. Upload styles.css to bucket root
-4. Make sure your images are in images/ folder
-
-## How It Works
-
-The navigation uses CSS classes:
-- `active` class = current page link (highlighted)
-- `active-section` class = current section (dropdown stays open)
-
-No JavaScript needed for the highlighting - it's built into each page's HTML!
+`CLAUDE.md` is the working history and the conventions. `ROADMAP.md` is the backlog.
 
 ## Contact
 
-Email: geraldatyrrell@gmail.com
-Built by Jerry Tyrrell
+Jerry Tyrrell, geraldatyrrell@gmail.com

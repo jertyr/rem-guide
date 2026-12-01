@@ -1,6 +1,6 @@
 # Remodelers Guide - Improvement Roadmap
 
-Last updated: 2026-08-31
+Last updated: 2026-11-25
 
 This is a running list of areas to improve the site. It is a planning document, not a commitment. Items are grouped by theme and roughly ordered by value-to-effort within each group. Nothing here changes the workflow rules in `CLAUDE.md` (small PRs, new branch per round, red-flag added content, no em-dashes, no unsolicited cleanup). Pick items off this list as you want them; each becomes its own scoped PR.
 
@@ -14,6 +14,13 @@ This is a running list of areas to improve the site. It is a planning document, 
 
 ## Review Log
 Dated record of full-site review passes, kept so we don't re-discover the same gaps or lose track of what's already been checked.
+
+### 2026-11-25 - Full pass (with the user)
+Full write-up is in the `CLAUDE.md` Work Log entry of the same date. Short version:
+- **Landed work that never reached `main`**: Stairs restructure and Stair Parts Order Sheet, Site Setup rewrite, three checklist retrofits, print-table fixes on three order sheets, remediation moisture correction, Job Start Checklist tweaks, June citation corrections, Cabinets and Closeout pages. The open PRs carrying those (#248, #249, #253, #263-#267, #271, #272 and the older #162, #163) can all be closed without merging once this pass is on `main`.
+- **Added**: Client Heads Up and What the (trade) Needs From You sections on 28 trade pages; Trade Finishes and Shower Glass pages; Safety page Quick Reference and regrouped Resources; rough-trade cross-links; neighbor letter blanks; README; `tools/nav.py`.
+- **Red flags**: cleared 2026-11-25 with the user's approval; timing numbers rewritten as "ask your installer" instead.
+- **Verified**: zero broken internal links or image paths across 92 HTML files; every sidebar has the same 39 items; no em dashes in page copy.
 
 ### 2026-08-31 - Full-site review (automated)
 Since the 2026-08-10 pass, `main` gained: the demolition downspout-drainage field note (PR #239), Interior Trim page + Interior Door Order Form (PRs #241/#243/#244), a Tile Prep content merge (PR #247), and the Foundation Order Sheet replacing the foundation checklist (PRs #250/#252/#254, `foundation-order-sheet.html`) with its red flags cleared. Two automated review passes dated 2026-08-17 and 2026-08-24 were also run in this window but never made it into this log - see the process finding below.
@@ -136,9 +143,13 @@ These are referenced in field work or implied by existing pages but do not yet e
 
 - [ ] **Flatwork / concrete order form** - `flatwork-concrete.html` exists as a page but has no companion order form. The `example-concrete-price-sheet.html` is a frozen "fossil" (do not reformat per user decision), so a real fillable order form is still missing.
 - [ ] **Fireblocking & draftstopping checklist** - `fireblocking-and-draftstopping.html` is a strong page but has no printable jobsite checklist companion like the other trades have.
-- [ ] **Rough-trade cross-linking** - Plumbing, Electrical, Mechanical, and HVAC rough pages do not link each other in their Resources sections. A "Related rough trades" block on each would help crews jump between coordinated trades. (Sidebar nav links exist; in-content cross-links do not.)
-- [ ] **Neighbor letter fill-in blanks** - `neighbor-letter.html` reads as static prose. Add fill-in blanks (project address, start/end dates, contact name and phone, work hours) so it is actually usable as a template, matching the fillable-form direction of the rest of the site.
+- [x] **Rough-trade cross-linking** (done 2026-11-25) - Plumbing, Electrical, Mechanical, and HVAC rough pages do not link each other in their Resources sections. A "Related rough trades" block on each would help crews jump between coordinated trades. (Sidebar nav links exist; in-content cross-links do not.)
+- [x] **Neighbor letter fill-in blanks** (done 2026-11-25) - `neighbor-letter.html` reads as static prose. Add fill-in blanks (project address, start/end dates, contact name and phone, work hours) so it is actually usable as a template, matching the fillable-form direction of the rest of the site.
 - [x] **Tile order consolidation follow-through** - Reverified 2026-08-31: `tile-order-sheet.html` is a clean redirect stub with zero remaining inbound links.
+
+- [ ] **Trim order sheet** - requested 2026-11-02, same dense one-page style as the framing and lumber sheet.
+- [ ] **Placeholder pages to consider** - masonry and brick veneer, backfill and final grade, appliances, permits and inspections. Ask the user before adding.
+- [ ] **Sidebar grouping** - 39 flat items is long on a phone. Group headings (Site, Structure, Exterior, Rough-ins, Finishes, Reference) would help. Ask first.
 
 ## 2. Order forms - finish the Westbury-model pass
 Standing direction: present real, orderable options and constrain clients to common choices instead of open write-in lines; keep each form to a single print page where possible.
@@ -164,7 +175,7 @@ The site has no templating: every one of the 70+ HTML files carries its own full
 
 - [ ] **Evaluate a lightweight build or include step** - Options worth weighing: (a) a small static-site generator or partial-include build, (b) a tiny client-side JS include for the shared nav, (c) keep hand-edited HTML but standardize a generator script. Each has tradeoffs against the "plain HTML, no build system" simplicity the user values. This is a discussion item, not a do-it item - get a decision before touching it.
 - [ ] **Shared CSS/JS extraction** - The print-style block and mobile-nav script are duplicated inline in every file. If a build step is rejected, at minimum consider moving the script to a shared file and the print rules into `styles.css`.
-- [ ] **Nav-update script in repo** - Adding a nav link currently relies on an ad-hoc Python/sed script written fresh each time. Commit a reusable, documented `update-nav` script so the next addition is one command and indentation stays consistent.
+- [x] **Nav-update script in repo** (`tools/nav.py`, 2026-11-25) - Adding a nav link currently relies on an ad-hoc Python/sed script written fresh each time. Commit a reusable, documented `update-nav` script so the next addition is one command and indentation stays consistent.
 
 ## 5. Housekeeping and small polish
 Low-risk, high-tidiness items.
@@ -175,7 +186,7 @@ Low-risk, high-tidiness items.
 - [x] **`hazardous-materials.html` footer typo** - Fixed 2026-07-27: now reads "Last revised: 05/01/2026".
 - [ ] **`about.html` footer inconsistency (discuss, don't just fix)** - The home page uses an older, simpler footer with no Share/Print buttons, no feedback-form link, and no `Last revised` line, while all other pages (including utility pages like `wage-calculator.html`) share those elements. Could be intentional for the homepage; confirm with the user before changing.
 - [x] **`CLAUDE.md` work log gap** - Backfilled 2026-07-27: PRs #224-227 (fold Safety Reminders card into PPE checklist, then drop `safety-reminders.html`) now recorded in the Work Log.
-- [ ] **README is stale** - `README.md` still describes the AWS/S3 upload process and an "Active Navigation" version. The site is on GitHub Pages now. Rewrite it to reflect the current hosting, structure, and the conventions in `CLAUDE.md`.
+- [x] **README is stale** (rewritten 2026-11-25) - `README.md` still describes the AWS/S3 upload process and an "Active Navigation" version. The site is on GitHub Pages now. Rewrite it to reflect the current hosting, structure, and the conventions in `CLAUDE.md`.
 - [x] **Last revised dates** - Spot-checked 2026-07-27: `safety.html` and `safety-equipment-checklist.html` were stale (`06/04/2026` vs. actual last edit `07/10/2026`); fixed. No other mismatches found.
 - [x] **`products.html` / `resources.html` missing all footer chrome** - Fixed 2026-08-10: both pages had no print stylesheet, no Share/Print buttons, no `Last revised` line, and no sitewide footer at all. Added the standard set matching every other content page.
 - [ ] **Footer copyright text inconsistency** - `decks.html` alone uses "Licensed under CC BY 4.0" instead of the standard "All rights reserved" text used on every other page; `wage-calculator.html` uses a different footer structure entirely ("Built by Jerry Tyrrell", no Last revised/Share/Print). Confirm with the user which is intentional before changing either.

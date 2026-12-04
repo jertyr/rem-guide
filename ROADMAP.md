@@ -1,6 +1,6 @@
 # Remodelers Guide - Improvement Roadmap
 
-Last updated: 2026-11-25
+Last updated: 2026-12-04
 
 This is a running list of areas to improve the site. It is a planning document, not a commitment. Items are grouped by theme and roughly ordered by value-to-effort within each group. Nothing here changes the workflow rules in `CLAUDE.md` (small PRs, new branch per round, red-flag added content, no em-dashes, no unsolicited cleanup). Pick items off this list as you want them; each becomes its own scoped PR.
 
@@ -148,8 +148,8 @@ These are referenced in field work or implied by existing pages but do not yet e
 - [x] **Tile order consolidation follow-through** - Reverified 2026-08-31: `tile-order-sheet.html` is a clean redirect stub with zero remaining inbound links.
 
 - [ ] **Trim order sheet** - requested 2026-11-02, same dense one-page style as the framing and lumber sheet.
-- [ ] **Placeholder pages to consider** - masonry and brick veneer, backfill and final grade, appliances, permits and inspections. Ask the user before adding.
-- [ ] **Sidebar grouping** - 39 flat items is long on a phone. Group headings (Site, Structure, Exterior, Rough-ins, Finishes, Reference) would help. Ask first.
+- [x] **Placeholder pages** - Masonry, Backfill & Final Grade and Appliances added 2026-12-04 as starting points to fill out. Permits and inspections: user said no.
+- [x] **Sidebar grouping** - asked 2026-12-01. User wants it left flat.
 
 ## 2. Order forms - finish the Westbury-model pass
 Standing direction: present real, orderable options and constrain clients to common choices instead of open write-in lines; keep each form to a single print page where possible.

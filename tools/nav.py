@@ -2,13 +2,13 @@
 Edit NAV below, run, done. Keeps each page's active item (child printables keep their parent)."""
 import re,sys,glob,os
 NAV=[("about.html","Home"),("pre-construction.html","Site Setup"),("jobsite-protection.html","Jobsite Protection"),("safety.html","Safety"),
-("excavation.html","Excavation"),("footings.html","Footings"),("foundations.html","Foundations"),("flatwork-concrete.html","Flatwork"),
+("excavation.html","Excavation"),("footings.html","Footings"),("foundations.html","Foundations"),("backfill-and-final-grade.html","Backfill & Grade"),("flatwork-concrete.html","Flatwork"),
 ("demolition.html","Demolition"),("hazardous-materials.html","Hazardous Materials"),("remediation.html","Remediation"),("framing.html","Framing"),
 ("decks.html","Decks"),("fireblocking-and-draftstopping.html","Fireblocking"),("windows.html","Windows"),("exterior-doors.html","Exterior Doors"),
-("roofing.html","Roofing"),("siding-and-trim.html","Siding & Trim"),("gutters.html","Gutters"),("pre-trade-checklist.html","Pre-Trade"),
+("roofing.html","Roofing"),("masonry.html","Masonry"),("siding-and-trim.html","Siding & Trim"),("gutters.html","Gutters"),("pre-trade-checklist.html","Pre-Trade"),
 ("mechanical-rough-install.html","HVAC"),("plumbing-rough-install.html","Plumbing"),("electrical-rough-install.html","Electrical"),
 ("air-sealing.html","Air Sealing"),("insulation.html","Insulation"),("drywall.html","Drywall"),("flooring.html","Flooring"),("tile.html","Tile"),
-("cabinets.html","Cabinets"),("countertops.html","Countertops"),("painting.html","Painting"),("interior-trim.html","Interior Trim"),("stairs.html","Stairs"),
+("cabinets.html","Cabinets"),("countertops.html","Countertops"),("painting.html","Painting"),("interior-trim.html","Interior Trim"),("stairs.html","Stairs"),("appliances.html","Appliances"),
 ("trade-finishes.html","Trade Finishes"),("shower-glass.html","Shower Glass"),("closeout.html","Closeout"),
 ("resources.html","Resources"),("products.html","Products"),("wage-calculator.html","Wage Calculator")]
 # pages with no active item in their own nav: say which nav item they belong under
